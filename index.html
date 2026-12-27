@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Creatures of Mysteria</title>
+<meta name="claude:search" content="Creatures of Mysteria is a cute, cartoony 3D adventure game. Hatch elemental animals from eggs, explore a beach, meadow, mushroom forest and sky islands, fight monsters, craft swords, battle arena bots and beat a giant lion boss. Works with touch buttons on phones and tablets, or a keyboard. A creature-collecting action role-playing game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Hatch elemental animals and explore a big, bright world.">
+<meta name="theme-color" content="#3aa7f0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mysteria">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="The world of Mysteria"></canvas>
+<div id="nums" aria-hidden="true"></div>
+<div id="hurt"></div>
+
+<div id="hud">
+  <div id="tl">
+    <div id="me">
+      <div class="pic"><img alt="" draggable="false"><span class="lv">1</span></div>
+      <div class="bars"><p><b class="nm"></b><span class="el"></span></p><div id="hp"><i></i><b></b></div><div id="xp"><i></i></div></div>
+    </div>
+    <div id="mates"><div id="team"></div><button id="change" data-act="team" data-icon="swap" aria-label="Change creature"><span class="ic"></span><kbd>C</kbd></button></div>
+  </div>
+  <div id="tr">
+    <div id="money"><span><i class="coin"></i><b id="w-coin">0</b></span><span><i class="spark"></i><b id="w-spark">0</b></span><span><i class="mini"></i><b id="w-mini">0</b></span></div>
+    <button id="menu" data-act="menu" data-icon="gear" aria-label="Pause and settings"><span class="ic"></span></button>
+  </div>
+  <div id="top"><div id="goal" hidden><i></i><span></span></div><div id="boss" hidden><b>Glimmerlion · Lv 15</b><div><i></i></div></div><div id="say" aria-live="polite"></div></div>
+  <div id="zone" aria-live="polite"></div>
+  <div id="loot"></div>
+  <button id="use" data-act="use" data-icon="hand" hidden><span class="ic"></span><span class="lb"></span><kbd>E</kbd></button>
+  <div id="stick"><i></i></div>
+  <div id="pad">
+    <button id="b-atk" class="pb" data-act="attack" data-icon="sword"><span class="ic"></span><span class="lb">Sword</span><kbd>F</kbd></button>
+    <button id="b-sa" class="pb" data-act="swordab" data-icon="swordab"><span class="ic"></span><span class="lb"></span><kbd>B</kbd></button>
+    <button id="b-a1" class="pb ab" data-act="a1" data-icon="shot"><span class="ic"></span><span class="lb"></span><kbd>R</kbd></button>
+    <button id="b-a2" class="pb ab" data-act="a2" data-icon="zone"><span class="ic"></span><span class="lb"></span><kbd>O</kbd></button>
+    <button id="b-ult" class="pb ab" data-act="ult" data-icon="storm"><span class="ic"></span><span class="lb"></span><kbd>Q</kbd></button>
+    <button id="b-jump" class="pb" data-act="jump" data-icon="jump"><span class="ic"></span><span class="lb">Jump</span></button>
+    <button id="b-cr" class="pb" data-act="crouch" data-icon="crouch"><span class="ic"></span><span class="lb">Crouch</span></button>
+  </div>
+</div>
+
+<div id="fade"></div>
+<div id="shade" hidden><div id="panel" class="panel" role="dialog" aria-modal="true"></div></div>
+
+<div id="title">
+  <h1><small>Creatures of</small>Mysteria</h1>
+  <div class="start"><p id="load">Waking up the creatures...</p><button id="play" class="big" hidden>Play</button><p class="by">A game by Sasha</p></div>
+</div>
+<script>setTimeout(function () { var l = document.getElementById("load"); if (l) l.textContent = "Still loading. Check your internet, then reload the page."; }, 20000);</script>
+<script type="module" src="js/main.js"></script>
+<noscript>This game needs JavaScript turned on.</noscript>
+</body>
+</html>
